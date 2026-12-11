@@ -34,7 +34,14 @@
 | `conLog` | `null` | bedrock-protocol's console logging (pass `console.log` to see connection messages) |
 | `viewDistance` | `'far'` | mineflayer's preset names or a chunk count; sent as `request_chunk_radius` |
 | `maxCatchupTicks` | `4` | *extra:* how many missed `player_auth_input` ticks the bot sends at once after a stall |
+| `spawnOnStartGame` | `false` | *extra:* send `set_local_player_as_initialized` and loading screen acks immediately on `start_game` instead of waiting for `play_status` (`player_spawn`), for servers or proxies that wait for client initialization ([spawn](differences/connection.md#spawn)) |
 | `respawn`, `physicsEnabled`, `plugins`, `loadInternalPlugins`, `chat`, `colorsEnabled`, `hideErrors`, `logErrors`, `defaultChatPatterns`, `chatLengthLimit`, `mainHand`, `client`, `brand` | as in mineflayer | `client`: any bedrock-protocol `Client` (returned by `createClient`); `brand` is ignored (Bedrock has no brand channel) |
+
+## Extra events {#extra-events}
+
+| event | arguments | |
+|---|---|---|
+| `transfer` | `(host, port, packet)` | server redirect (`transfer { server_address, port, reload_world }`); bedboo forwards the event without reconnecting automatically ([server transfers](differences/connection.md#transfer)) |
 
 ## Bedrock extras: `bot.bedrock` {#bedrock-extras}
 

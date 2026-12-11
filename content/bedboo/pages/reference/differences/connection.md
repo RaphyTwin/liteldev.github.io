@@ -150,7 +150,19 @@ map to mineflayer's events. Observed on BDS 1.26.51.1 (protocol 2193) with bedro
   `serverbound_loading_screen` 1 and 2 (without which BDS does not simulate the player).
 - **bedboo:** `spawn` is emitted by the lifecycle (`lib/bedrock/lifecycle.js`, its only emitter) once the real position
   is known and the loading screen is acknowledged, after `login` and `game`, just like mineflayer. It is emitted again
-  after a [dimension change](#dimensions) and after a [respawn](survival.md#respawn).
+  after a [dimension change](#dimensions) and after a [respawn](survival.md#respawn). Passing `spawnOnStartGame: true`
+  to `createBot()` initializes the player (`set_local_player_as_initialized`) and emits `spawn` immediately on
+  `start_game` (setting `autoInitPlayer: false` on bedrock-protocol), for custom servers or proxies that wait for client
+  initialization instead of sending `play_status player_spawn` first.
+
+## Server transfers  {#transfer}
+
+- **Affects:** `transfer` event.
+- **Java:** configuration/play transfer packets (1.20.5+) or proxy server switches on the same connection.
+- **Bedrock:** the server sends `transfer { server_address, port, reload_world }` to redirect the client to another
+  server address and port over a new connection.
+- **bedboo:** `bot.on('transfer', (host, port, packet) => …)` forwards the Bedrock `transfer` packet so user code can
+  close the current connection and reconnect to `host:port`.
 
 ## `spawn` and the spawn search height  {#spawn-search-height}
 

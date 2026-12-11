@@ -34,7 +34,14 @@
 | `conLog` | `null` | bedrock-protocol 的控制台日志函数（设为 `console.log` 可输出连接消息） |
 | `viewDistance` | `'far'` | mineflayer 的视距名称或区块数；通过 `request_chunk_radius` 发送 |
 | `maxCatchupTicks` | `4` | *新增：* 发生卡顿后，机器人单次最多补发的 `player_auth_input` tick 数量 |
+| `spawnOnStartGame` | `false` | *新增：* 在收到 `start_game` 时立即发送 `set_local_player_as_initialized` 与加载界面确认并触发生成，而不再等待 `play_status`（`player_spawn`），适用于等待客户端初始化的服务端或代理（[出生](differences/connection.md#spawn)） |
 | `respawn`、`physicsEnabled`、`plugins`、`loadInternalPlugins`、`chat`、`colorsEnabled`、`hideErrors`、`logErrors`、`defaultChatPatterns`、`chatLengthLimit`、`mainHand`、`client`、`brand` | 与 mineflayer 相同 | `client`：任意 bedrock-protocol `Client` 实例（`createClient` 的返回值）；`brand` 会被忽略（基岩版没有 brand 通道） |
+
+## 新增事件 {#extra-events}
+
+| 事件 | 参数 | |
+|---|---|---|
+| `transfer` | `(host, port, packet)` | 服务器转移重定向（`transfer { server_address, port, reload_world }`）；bedboo 仅转发该事件，不会自动重连（[服务器转移](differences/connection.md#transfer)） |
 
 ## 基岩版扩展：`bot.bedrock` {#bedrock-extras}
 

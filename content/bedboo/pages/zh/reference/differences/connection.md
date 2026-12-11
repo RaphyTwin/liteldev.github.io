@@ -149,6 +149,16 @@ BDS 1.26.51.1（protocol 2193）与 bedrock-protocol 3.60.1。
   客户端 `respawn` state 2 → `play_status player_spawn` → 客户端 `serverbound_loading_screen` 1 和 2（缺少它们，BDS 就不会模拟该玩家）。
 - **bedboo：** `spawn` 由生命周期模块（`lib/bedrock/lifecycle.js`，唯一的触发者）在获知真实位置且确认加载界面后触发，
   顺序在 `login` 和 `game` 之后，与 mineflayer 一致。[维度切换](#dimensions)和[重生](survival.md#respawn)之后会再次触发。
+  若向 `createBot()` 传入 `spawnOnStartGame: true`，则会改为在收到 `start_game` 时立即发送
+  `set_local_player_as_initialized` 与加载界面确认并触发 `spawn`（同时为 bedrock-protocol 设置
+  `autoInitPlayer: false`），以兼容那些等待客户端初始化后才发送 `play_status player_spawn` 的自定义服务端或代理。
+
+## 服务器转移  {#transfer}
+
+- **影响：** `transfer` 事件。
+- **Java：** 配置/游戏阶段的转移数据包（1.20.5+），或在同一连接上由代理切换后端服务器。
+- **Bedrock：** 服务端发送 `transfer { server_address, port, reload_world }`，指示客户端新建连接并重连到目标服务器地址与端口。
+- **bedboo：** `bot.on('transfer', (host, port, packet) => …)` 会转发基岩版的 `transfer` 数据包，以便用户代码关闭当前连接并重连到 `host:port`。
 
 ## `spawn` 与出生搜索高度  {#spawn-search-height}
 
